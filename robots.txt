@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ivan-r3tk3s-pg.github.io/szegedi-uti-automoso/sitemap.xml
