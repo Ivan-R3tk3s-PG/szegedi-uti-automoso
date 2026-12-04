@@ -185,6 +185,8 @@ footer strong{color:var(--ink)}
   .bar{transition:none}
 }
 </style>
+<!-- Umami: cookieless analytics (shared website ID with nosleep.hu; filter by hostname). data-domains keeps test/local visits out. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="2742e528-b4b5-4e95-985b-3e2e0de3e2e9" data-domains="ivan-r3tk3s-pg.github.io"></script>
 </head>
 <body>
 <a class="skip" href="#programok">Ugrás a tartalomra</a>
@@ -322,6 +324,10 @@ document.documentElement.classList.add('js');
 // Special notice (holiday closure etc.): write the text between the quotes to show a banner under the header; leave it empty to hide it.
 const NOTICE = '';
 if (NOTICE) { const n = document.getElementById('notice'); n.textContent = NOTICE; n.hidden = false; }
+
+// Umami click events: which button (call / directions / map) and where on the page it was tapped
+[['a[href^="tel:"]','Hívás'],['a[href*="/maps/dir/"]','Útvonaltervezés'],['a[href*="maps.app.goo.gl"]','Google Térkép']].forEach(([sel,name]) =>
+  document.querySelectorAll(sel).forEach(a => { a.dataset.umamiEvent = name; a.dataset.umamiEventHely = a.closest('.top') ? 'fejléc' : a.closest('footer') ? 'lábléc' : (a.closest('[id]')?.id || 'egyéb'); }));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // --- programs (from the wash's current site) ---
