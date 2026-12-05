@@ -18,19 +18,19 @@
 <meta property="og:image:alt" content="Kiskunfélegyházi Autómosók: Szegedi út 85. és III. körzet tanya 187.">
 <link rel="canonical" href="https://ivan-r3tk3s-pg.github.io/szegedi-uti-automoso/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%238fd3ff'/%3E%3Cpath d='M12 34 32 22l20 12v18H12z' fill='%236f7680'/%3E%3Crect x='20' y='28' width='24' height='5' rx='2' fill='%23ffc928'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%238fd3ff'/%3E%3Cpath d='M12 34 32 22l20 12v18H12z' fill='%232a4fb8'/%3E%3Crect x='20' y='28' width='24' height='5' rx='2' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"AutoWash","name":"Szegedi úti Autómosó","alternateName":"Autómosó","image":"https://ivan-r3tk3s-pg.github.io/szegedi-uti-automoso/automoso.jpg","url":"https://ivan-r3tk3s-pg.github.io/szegedi-uti-automoso/","telephone":"+36309381127",
+{"@type":"AutoWash","name":"Szegedi úti Autómosó","alternateName":"Autómosó","image":"https://ivan-r3tk3s-pg.github.io/szegedi-uti-automoso/szegedi.jpg","url":"https://ivan-r3tk3s-pg.github.io/szegedi-uti-automoso/","telephone":"+36309381127",
 "address":{"@type":"PostalAddress","streetAddress":"Szegedi út 85.","addressLocality":"Kiskunfélegyháza","postalCode":"6100","addressCountry":"HU"},
 "geo":{"@type":"GeoCoordinates","latitude":46.6953754,"longitude":19.8488131},
 "hasMap":"https://maps.app.goo.gl/SQ1oz71TFMtgiv7a9",
 "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:00","closes":"13:00"}],
 "priceRange":"3600–5300 Ft","currenciesAccepted":"HUF"},
-{"@type":"AutoWash","name":"Körzeti Autó- és Kisbuszmosó","alternateName":"Autómosó","url":"https://ivan-r3tk3s-pg.github.io/szegedi-uti-automoso/#telephelyek",
+{"@type":"AutoWash","name":"Körzeti Autó- és Kisbuszmosó","alternateName":"Autómosó","image":"https://ivan-r3tk3s-pg.github.io/szegedi-uti-automoso/automoso.jpg","url":"https://ivan-r3tk3s-pg.github.io/szegedi-uti-automoso/#telephelyek",
 "address":{"@type":"PostalAddress","streetAddress":"III. körzet tanya 187.","addressLocality":"Kiskunfélegyháza","postalCode":"6100","addressCountry":"HU"},
 "geo":{"@type":"GeoCoordinates","latitude":46.7308922,"longitude":19.8455361},
 "hasMap":"https://maps.app.goo.gl/KKcGsPqbxded4QzY8",
@@ -141,6 +141,8 @@ p{margin:0}
 .hand .txt>p{color:var(--mute);max-width:52ch;margin-top:14px}
 .polaroid{margin:0;background:#fff;padding:14px 14px 18px;border-radius:10px;box-shadow:0 30px 60px -30px rgba(29,43,58,.45),0 2px 0 var(--line);transform:rotate(2deg);max-width:440px;justify-self:center}
 .polaroid img{height:auto;border-radius:4px;aspect-ratio:576/644;object-fit:cover;width:100%}
+.polaroid.wide img{aspect-ratio:600/278}
+.van .polaroid{transform:rotate(-2deg);max-width:360px}
 .polaroid figcaption{font-weight:600;font-size:15px;text-align:center;margin-top:12px;color:var(--mute)}
 @media (max-width:860px){.hand{grid-template-columns:minmax(0,1fr)}.polaroid{order:-1;max-width:340px}}
 @media (max-width:560px){.tiles{grid-template-columns:minmax(0,1fr)}.tile{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:14px;align-items:center}.tile svg{margin:0;grid-row:span 2}.tile h3{align-self:end}.tile p{align-self:start}}
@@ -185,7 +187,7 @@ p{margin:0}
 .van .txt>p{color:var(--mute);max-width:52ch;margin-top:14px}
 .van .ctas{justify-content:flex-start}
 .van .note{font-size:15px;margin-top:16px}
-@media (max-width:860px){.van{grid-template-columns:minmax(0,1fr)}.van-art{max-width:300px;order:-1}}
+@media (max-width:860px){.van{grid-template-columns:minmax(0,1fr)}.van .polaroid{max-width:300px;order:-1}}
 
 footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));font-size:15px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between}
@@ -229,7 +231,7 @@ footer strong{color:var(--ink)}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#" aria-label="Kiskunfélegyházi Autómosók – vissza az oldal tetejére">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#fff"/><path d="M7 21 20 13l13 8v11H7z" fill="#6f7680"/><path d="M7 21 20 13l13 8" fill="none" stroke="#a33a2c" stroke-width="2.4" stroke-linejoin="round"/><rect x="12" y="18" width="16" height="4" rx="1.5" fill="#ffc928"/><rect x="10" y="25" width="7" height="7" fill="#2b313a"/><rect x="23" y="25" width="7" height="7" fill="#2b313a"/></svg>
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#fff"/><path d="M7 21 20 13l13 8v11H7z" fill="#2a4fb8"/><path d="M7 21 20 13l13 8" fill="none" stroke="#c22f35" stroke-width="2.4" stroke-linejoin="round"/><rect x="12" y="18" width="16" height="4" rx="1.5" fill="#ffffff"/><rect x="10" y="25" width="7" height="7" fill="#2b313a"/><rect x="23" y="25" width="7" height="7" fill="#2b313a"/></svg>
       <span>Kiskunfélegyházi Autómosók<small>Két telephely</small></span>
     </a>
     <nav class="nav" aria-label="Fő navigáció">
@@ -260,7 +262,7 @@ footer strong{color:var(--ink)}
     </div>
   </div>
   <div class="scene" id="scene">
-    <svg id="dio" viewBox="0 190 790 530" role="img" aria-label="Rajzolt makett az autómosóról: szürke csarnok sárga Autómosó felirattal, bal oldalt a gépi, jobb oldalt a kézi beálló. Egy kis autó behajt a gépi mosóba, és csillogva jön ki."></svg>
+    <svg id="dio" viewBox="0 190 790 530" role="img" aria-label="Rajzolt makett a Szegedi úti autómosóról: kék csarnok fehér téglakeretekkel és piros tetőszéllel, bal oldalt a gépi, jobb oldalt a kézi beálló. Egy kis autó behajt a gépi mosóba, és csillogva jön ki."></svg>
   </div>
 </section>
 
@@ -297,15 +299,17 @@ footer strong{color:var(--ink)}
       <p class="rv" style="--i:5">A kézi szolgáltatások áráról és időtartamáról érdeklődjön telefonon.</p>
       <div class="ctas rv" style="--i:6;justify-content:flex-start"><a class="btn b" href="tel:+36309381127"><svg aria-hidden="true"><use href="#i-phone"/></svg>06 30 938 1127</a></div>
     </div>
-    <figure class="polaroid rv">
-      <img src="automoso.jpg" width="576" height="644" loading="lazy" decoding="async" alt="Az autómosó épülete: szürke csarnok sárga „Autómosó”, „Gépi” és „Kézi” felirattal, két nyitott beállóval">
+    <figure class="polaroid wide rv">
+      <img src="szegedi.jpg" width="600" height="278" loading="lazy" decoding="async" alt="A Szegedi úti autómosó épülete: kék csarnok fehér téglakeretekkel, „Gépi” és „Kézi” felirattal, két nyitott beállóval">
     </figure>
   </div>
 </section>
 
 <section class="band" id="kisbusz" aria-labelledby="h-kisbusz" style="padding-top:0" data-telephely="korzeti">
   <div class="wrap van">
-    <svg class="van-art" viewBox="0 0 220 130" aria-hidden="true"><ellipse cx="108" cy="121" rx="96" ry="7" fill="#dbe8f5"/><path d="M16 40q0-10 10-10h114q8 0 14 6l30 30q6 6 6 14v24q0 6-6 6H22q-6 0-6-6z" fill="#ffc928"/><path d="M150 40l28 28h-28z" fill="#bfe6ff"/><rect x="28" y="42" width="44" height="24" rx="4" fill="#bfe6ff"/><rect x="80" y="42" width="44" height="24" rx="4" fill="#bfe6ff"/><path d="M134 36v66" stroke="#d9a400" stroke-width="2"/><rect x="16" y="88" width="174" height="14" rx="6" fill="#d9a400"/><rect x="140" y="74" width="10" height="3" rx="1.5" fill="#1d2b3a"/><rect x="183" y="80" width="6" height="6" rx="1" fill="#fff3b0"/><circle cx="52" cy="104" r="14" fill="#22272e"/><circle cx="52" cy="104" r="5" fill="#9aa6b6"/><circle cx="156" cy="104" r="14" fill="#22272e"/><circle cx="156" cy="104" r="5" fill="#9aa6b6"/><g fill="#fff" stroke="#9fd8ff" stroke-width="2.5"><circle cx="58" cy="20" r="9"/><circle cx="80" cy="11" r="6"/><circle cx="196" cy="36" r="7"/><circle cx="104" cy="16" r="4.5"/></g><path d="M186 10l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#1d5fd6"/></svg>
+    <figure class="polaroid rv">
+      <img src="automoso.jpg" width="576" height="644" loading="lazy" decoding="async" alt="A III. körzeti autómosó épülete: szürke csarnok sárga „Autómosó”, „Gépi” és „Kézi” felirattal, két nyitott beállóval">
+    </figure>
     <div class="txt">
       <p class="eyebrow rv">III. körzet · Körzeti Autó- és Kisbuszmosó</p>
       <h2 id="h-kisbusz" class="rv">Kisbusz vagy teherautó? Azt is lemossuk.</h2>
@@ -458,7 +462,11 @@ const box = (x0,y0,z0,x1,y1,z1,t,l,r) =>
   poly([[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],l) +
   poly([[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]],r);
 const face = (x0,x1,z0,z1) => [[x0,D,z0],[x1,D,z0],[x1,D,z1],[x0,D,z1]];
-const facadeText = (x,z,txt,size) => { const [X,Y]=P(x,D,z); return `<text transform="matrix(.866,.5,0,1,${X.toFixed(1)},${Y.toFixed(1)})" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="900" font-size="${size}" fill="#ffc928" stroke="#a07800" stroke-width=".6" paint-order="stroke">${txt}</text>`; };
+const facadeText = (x,z,txt,size) => { const [X,Y]=P(x,D,z); return `<text transform="matrix(.866,.5,0,1,${X.toFixed(1)},${Y.toFixed(1)})" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="900" font-size="${size}" fill="#fff" stroke="#16307a" stroke-width=".6" paint-order="stroke">${txt}</text>`; };
+const sideText = (y,z,txt,size) => { const [X,Y]=P(W,y,z); return `<text transform="matrix(.866,-.5,0,1,${X.toFixed(1)},${Y.toFixed(1)})" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="900" font-size="${size}" fill="#fff">${txt}</text>`; };
+const side = (y0,y1,z0,z1,f,x='') => poly([[W,y0,z0],[W,y1,z0],[W,y1,z1],[W,y0,z1]],f,x);
+const BRICK = '#ece7de', BRICK_S = '#d6cfc3';
+const brickFrame = (x0,x1,top) => poly(face(x0-.35,x0,0,top+.35),BRICK) + poly(face(x1,x1+.35,0,top+.35),BRICK) + poly(face(x0-.35,x1+.35,top,top+.35),BRICK);
 const pathOf = a => 'M'+a.map(p=>P(...p).map(n=>n.toFixed(1)).join(',')).join('L')+'Z';
 const BAY1=[1.5,4.5,3], BAY2=[9.5,12.5,3];
 const rnd = i => { const x=Math.sin(i*127.1)*43758.5453; return x-Math.floor(x); };
@@ -473,7 +481,7 @@ svg.innerHTML = `
   <clipPath id="c2"><path d="${pathOf(face(BAY2[0],BAY2[1],0,BAY2[2]))}"/></clipPath>
   <clipPath id="cf"><path d="${pathOf([[0,D,0],[W,D,0],[W,D,H],[W/2,D,H+G],[0,D,H]])}"/></clipPath>
   <pattern id="br" width="10" height="12" patternUnits="userSpaceOnUse"><rect width="5" height="12" fill="#2f7dff"/><rect x="5" width="5" height="12" fill="#8cc8ff"/></pattern>
-  <linearGradient id="gdark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2027"/><stop offset="1" stop-color="#3b424c"/></linearGradient>
+  <linearGradient id="gdark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa6b4"/><stop offset="1" stop-color="#6f7b89"/></linearGradient>
 </defs>
 <ellipse cx="${P(8,8.5,0)[0]}" cy="${P(8,8.5,0)[1]+70}" rx="380" ry="40" fill="rgba(40,90,140,.16)"/>
 ${box(-2,-2,-1.2,18,19,0,'#86d06f','#a8774f','#8c5f3c')}
@@ -482,25 +490,28 @@ ${poly([[0,D,0],[W,D,0],[W,19,0],[0,19,0]],'#a9afb7')}
 ${poly([[0,D,0],[W,D,0],[W,D+.4,0],[0,D+.4,0]],'#959ba4')}
 ${poly([[W+.2,0,0],[W+3.2,1.6,0],[W+3.2,D+1.6,0],[W+.2,D,0]],'rgba(20,50,30,.18)')}
 ${flowers}
-${poly([[W,0,0],[W,D,0],[W,D,H],[W,0,H]],'#5f656e')}
-${poly([[0,0,H],[W/2,0,H+G],[W/2,D,H+G],[0,D,H]],'#787d86')}
-${poly([[W/2,0,H+G],[W,0,H],[W,D,H],[W/2,D,H+G]],'#5a5f68')}
-${poly([[W,0,H],[W,D,H]],'none','stroke="#8a2c22" stroke-width="3"')}
+${poly([[W,0,0],[W,D,0],[W,D,H],[W,0,H]],'#1d3a8f')}
+${side(0,D,0,.35,BRICK_S)}${side(D-.35,D,0,H,BRICK_S)}${side(0,.35,0,H,BRICK_S)}
+${[[1,2.2],[2.8,4],[4.6,5.8],[6.4,7.6]].map(([a,b])=>side(a,b,1.1,2.6,'#cfe8fb','stroke="#ffffff" stroke-width="1.4"')).join('')}
+${sideText(4.3,3.15,'GÉPI ÉS KÉZI AUTÓMOSÓ',11)}
+${poly([[0,0,H],[W/2,0,H+G],[W/2,D,H+G],[0,D,H]],'#a3aab3')}
+${poly([[W/2,0,H+G],[W,0,H],[W,D,H],[W/2,D,H+G]],'#838b95')}
+${poly([[W,0,H],[W,D,H]],'none','stroke="#c22f35" stroke-width="3"')}
 <g clip-path="url(#c2)">
-  ${poly(face(BAY2[0],BAY2[1],0,BAY2[2]),'#c9d1da')}
-  ${poly([[BAY2[0],D-8,0],[BAY2[1],D-8,0],[BAY2[1],D-8,BAY2[2]],[BAY2[0],D-8,BAY2[2]]],'#dfe5ec')}
+  ${poly(face(BAY2[0],BAY2[1],0,BAY2[2]),'#dfe4ea')}
+  ${poly([[BAY2[0],D-8,0],[BAY2[1],D-8,0],[BAY2[1],D-8,BAY2[2]],[BAY2[0],D-8,BAY2[2]]],'#eef1f4')}
   ${poly([[BAY2[0],D-8,1.4],[BAY2[1],D-8,1.4],[BAY2[1],D-8,2.4],[BAY2[0],D-8,2.4]],'#9fd2f5')}
   ${poly([[BAY2[0],D,0],[BAY2[1],D,0],[BAY2[1],D-8,0],[BAY2[0],D-8,0]],'#8f97a1')}
 </g>
 <g id="in" clip-path="url(#c1)"></g>
-<path fill-rule="evenodd" fill="#7d838c" d="${pathOf([[0,D,0],[W,D,0],[W,D,H],[W/2,D,H+G],[0,D,H]])} ${pathOf(face(BAY1[0],BAY1[1],0,BAY1[2]))} ${pathOf(face(BAY2[0],BAY2[1],0,BAY2[2]))}"/>
-${poly(face(0,BAY1[0],0,.35),'#a9bccb')}${poly(face(BAY1[1],BAY2[0],0,.35),'#a9bccb')}${poly(face(BAY2[1],W,0,.35),'#a9bccb')}
-${poly(face(BAY1[0]-.12,BAY1[1]+.12,BAY1[2],BAY1[2]+.12),'#5d636b')}${poly(face(BAY2[0]-.12,BAY2[1]+.12,BAY2[2],BAY2[2]+.12),'#5d636b')}
-${poly(face(6.1,7.1,0,2.3),'#f4f5f2','stroke="#c9ccd1" stroke-width=".8"')}${poly(face(6.1,7.1,2.3,2.6),'#9aa1aa')}
-${poly(face(7.9,9,1.1,2.2),'#eef2f5','stroke="#c9ccd1" stroke-width=".8"')}${poly(face(8.05,8.85,1.25,2.05),'#9fd2f5')}
+<path fill-rule="evenodd" fill="#2a4fb8" d="${pathOf([[0,D,0],[W,D,0],[W,D,H],[W/2,D,H+G],[0,D,H]])} ${pathOf(face(BAY1[0],BAY1[1],0,BAY1[2]))} ${pathOf(face(BAY2[0],BAY2[1],0,BAY2[2]))}"/>
+${poly(face(0,BAY1[0],0,.35),BRICK)}${poly(face(BAY1[1],BAY2[0],0,.35),BRICK)}${poly(face(BAY2[1],W,0,.35),BRICK)}${poly(face(0,.35,0,H),BRICK)}${poly(face(W-.35,W,0,H),BRICK)}
+${brickFrame(BAY1[0],BAY1[1],BAY1[2])}${brickFrame(BAY2[0],BAY2[1],BAY2[2])}${poly(face(BAY1[0],BAY1[1],2.4,BAY1[2]),'#f3f2ee','stroke="#d9d6cf" stroke-width=".6"')}${poly(face(BAY2[0],BAY2[1],2.4,BAY2[2]),'#f3f2ee','stroke="#d9d6cf" stroke-width=".6"')}${poly(face(5.85,9.25,0,2.85),BRICK)}${poly(face(6.2,8.9,0,2.5),'#2a4fb8')}
+${poly(face(6.2,7.2,0,2.35),'#ffffff','stroke="#c9ccd1" stroke-width=".8"')}${poly(face(6.45,6.95,1.6,2.1),'#cfe8fb')}
+${poly(face(7.6,8.75,1.1,2.35),'#ffffff')}${poly(face(7.72,8.63,1.22,2.23),'#9fd2f5')}
 ${poster(.35,1.15,.8,2.3)}${poster(5,5.75,.9,2.1)}${poster(12.85,13.6,.9,2.3)}
-<g clip-path="url(#cf)">${facadeText(W/2,H+.2,'AUTÓMOSÓ',18)}${facadeText(3,3.3,'GÉPI',14)}${facadeText(11,3.3,'KÉZI',14)}</g>
-<polyline points="${pts([[0,D,H],[W/2,D,H+G],[W,D,H]])}" fill="none" stroke="#8a2c22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<g clip-path="url(#cf)">${facadeText(3,3.65,'GÉPI',16)}${facadeText(11,3.65,'KÉZI',16)}</g>
+<polyline points="${pts([[0,D,H],[W/2,D,H+G],[W,D,H]])}" fill="none" stroke="#c22f35" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
 ${tree(-1,D+2.5,.85)}
 <g id="out"></g>
 ${tree(W+2.1,D+3.2,1)}${tree(W+2.6,1.5,.8)}
@@ -547,7 +558,7 @@ const frame = u => {
   const dirt = 1-seg(u,.36,.58), shine = seg(u,.66,.82);
   brushOff = (brushOff + 0.4 + wash*3.5) % 10;
   pat.setAttribute('patternTransform', `translate(${brushOff.toFixed(2)} 0)`);
-  let i = poly(face(BAY1[0],BAY1[1],0,BAY1[2]),'url(#gdark)') + poly([[BAY1[0],D,0],[BAY1[1],D,0],[BAY1[1],D-8,0],[BAY1[0],D-8,0]],'#2f353e') + brush(1.75) +
+  let i = poly(face(BAY1[0],BAY1[1],0,BAY1[2]),'url(#gdark)') + poly([[BAY1[0],D,0],[BAY1[1],D,0],[BAY1[1],D-8,0],[BAY1[0],D-8,0]],'#5d6772') + brush(1.75) +
     `<g opacity="${op.toFixed(2)}">${car(yf,-99,D,dirt,shine)}</g>` + brush(4.3);
   if (wash>0.02) {
     for (let k=0;k<10;k++){ const [X,Y]=P(1.6+rnd(k)*2.8,D,0); const fy=(u*40+rnd(k+9))%1; i+=`<line x1="${X.toFixed(1)}" y1="${(Y-66+fy*60).toFixed(1)}" x2="${X.toFixed(1)}" y2="${(Y-60+fy*60).toFixed(1)}" stroke="#bfe6ff" stroke-width="2" stroke-linecap="round" opacity="${(wash*.9).toFixed(2)}"/>`; }
