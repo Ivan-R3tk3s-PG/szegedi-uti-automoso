@@ -150,7 +150,7 @@ p{margin:0}
 .notice{margin:0;background:var(--ink);color:#fff;text-align:center;font-weight:650;font-size:16px;padding:12px max(5vw,18px)}
 .bigstatus{margin-top:22px;font-size:19px;font-weight:650}
 @media (max-width:760px){.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (max-width:420px){.days{grid-template-columns:minmax(0,1fr);gap:8px}.day{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:12px 16px}.day span{margin:0;font-size:18px}.day small{display:inline;font-size:18px;font-weight:850;color:inherit}.day.today::before{display:none}}
+@media (max-width:560px){.days{grid-template-columns:minmax(0,1fr);gap:8px}.day{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:12px 16px}.day span{margin:0;font-size:18px}.day small{display:inline;font-size:18px;font-weight:850;color:inherit}.day.today::before{display:none}}
 
 /* visit */
 .visit-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center;background:var(--blue);color:#fff;border-radius:32px;padding:clamp(26px,5vw,56px);box-shadow:0 10px 0 #1448a8}
@@ -227,7 +227,7 @@ footer strong{color:var(--ink)}
   <div class="wrap hero-txt">
     <p class="status" id="status" role="status"><b aria-hidden="true"></b><span>Nyitvatartás: H–P 8–17, Szo 8–13</span></p>
     <h1 id="h1">Tiszta autó <em>néhány perc</em> alatt</h1>
-    <p class="lead">Gépi és kézi autómosó Kiskunfélegyházán, a Szegedi út 85. alatt. Négy gépi program 3600&nbsp;Ft-tól.</p>
+    <p class="lead">Gépi és kézi autómosó Kiskunfélegyházán, a Szegedi út 85. alatt. Négy gépi program <span style="white-space:nowrap">3600&nbsp;Ft-tól</span>.</p>
     <div class="ctas">
       <a class="btn y" href="https://www.google.com/maps/dir/?api=1&amp;destination=46.6953754%2C19.8488131" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-go"/></svg>Útvonaltervezés</a>
       <a class="btn w" href="#programok">Programok és árak</a>
@@ -428,8 +428,8 @@ ${poly(face(BAY1[0]-.12,BAY1[1]+.12,BAY1[2],BAY1[2]+.12),'#5d636b')}${poly(face(
 ${poly(face(6.1,7.1,0,2.3),'#f4f5f2','stroke="#c9ccd1" stroke-width=".8"')}${poly(face(6.1,7.1,2.3,2.6),'#9aa1aa')}
 ${poly(face(7.9,9,1.1,2.2),'#eef2f5','stroke="#c9ccd1" stroke-width=".8"')}${poly(face(8.05,8.85,1.25,2.05),'#9fd2f5')}
 ${poster(.35,1.15,.8,2.3)}${poster(5,5.75,.9,2.1)}${poster(12.85,13.6,.9,2.3)}
-<g clip-path="url(#cf)">${facadeText(W/2,H,'AUTÓMOSÓ',18)}${facadeText(3,3.3,'GÉPI',14)}${facadeText(11,3.3,'KÉZI',14)}</g>
-${poly([[0,D,H],[W/2,D,H+G],[W,D,H]],'none','stroke="#8a2c22" stroke-width="4" stroke-linejoin="round" fill="none"')}
+<g clip-path="url(#cf)">${facadeText(W/2,H+.2,'AUTÓMOSÓ',18)}${facadeText(3,3.3,'GÉPI',14)}${facadeText(11,3.3,'KÉZI',14)}</g>
+<polyline points="${pts([[0,D,H],[W/2,D,H+G],[W,D,H]])}" fill="none" stroke="#8a2c22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
 ${tree(-1,D+2.5,.85)}
 <g id="out"></g>
 ${tree(W+2.1,D+3.2,1)}${tree(W+2.6,1.5,.8)}
@@ -453,7 +453,7 @@ const car = (yf, lo, hi, dirt, shine) => {
   // dirt and shine sit on the car's top plane; hood decals go before the cabin, trunk decals after it, so the cabin hides what is behind it
   const decals = hood => {
     let d='';
-    if (dirt>0) for (const [dx,dy] of DIRT) { if ((dy<1.05)!==hood) continue; const y=yf+dy; if (y>lo+.15&&y<hi-.15){ const [X,Y]=P(CX+dx,y,1.05); d+=`<ellipse rx="1" ry="1" transform="matrix(${(C*.2).toFixed(2)},${(S*.2).toFixed(2)},${(-C*.14).toFixed(2)},${(S*.14).toFixed(2)},${X.toFixed(2)},${Y.toFixed(2)})" fill="rgba(120,82,40,${(dirt*.75).toFixed(2)})"/>`; } }
+    if (dirt>0) for (const [dx,dy] of DIRT) { if ((dy<1.05)!==hood) continue; const y=yf+dy; if (y>=lo&&y<hi){ const [X,Y]=P(CX+dx,y,1.05); d+=`<ellipse rx="1" ry="1" transform="matrix(${(C*.2).toFixed(2)},${(S*.2).toFixed(2)},${(-C*.14).toFixed(2)},${(S*.14).toFixed(2)},${X.toFixed(2)},${Y.toFixed(2)})" fill="rgba(120,82,40,${(dirt*.75).toFixed(2)})"/>`; } }
     if (hood && shine>0) { const A=Math.max(yf+.2,lo), B=Math.min(yf+.95,hi); if (A<B) d += poly([[CX+.3,A,1.06],[CX+.7,A,1.06],[CX+.7,B,1.06],[CX+.3,B,1.06]],`rgba(255,255,255,${(shine*.7).toFixed(2)})`); }
     return d;
   };
