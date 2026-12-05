@@ -400,6 +400,7 @@ svg.innerHTML = `
 <defs>
   <clipPath id="c1"><path d="${pathOf(face(BAY1[0],BAY1[1],0,BAY1[2]))}"/></clipPath>
   <clipPath id="c2"><path d="${pathOf(face(BAY2[0],BAY2[1],0,BAY2[2]))}"/></clipPath>
+  <clipPath id="cf"><path d="${pathOf([[0,D,0],[W,D,0],[W,D,H],[W/2,D,H+G],[0,D,H]])}"/></clipPath>
   <pattern id="br" width="10" height="12" patternUnits="userSpaceOnUse"><rect width="5" height="12" fill="#2f7dff"/><rect x="5" width="5" height="12" fill="#8cc8ff"/></pattern>
   <linearGradient id="gdark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2027"/><stop offset="1" stop-color="#3b424c"/></linearGradient>
 </defs>
@@ -427,8 +428,8 @@ ${poly(face(BAY1[0]-.12,BAY1[1]+.12,BAY1[2],BAY1[2]+.12),'#5d636b')}${poly(face(
 ${poly(face(6.1,7.1,0,2.3),'#f4f5f2','stroke="#c9ccd1" stroke-width=".8"')}${poly(face(6.1,7.1,2.3,2.6),'#9aa1aa')}
 ${poly(face(7.9,9,1.1,2.2),'#eef2f5','stroke="#c9ccd1" stroke-width=".8"')}${poly(face(8.05,8.85,1.25,2.05),'#9fd2f5')}
 ${poster(.35,1.15,.8,2.3)}${poster(5,5.75,.9,2.1)}${poster(12.85,13.6,.9,2.3)}
+<g clip-path="url(#cf)">${facadeText(W/2,H,'AUTÓMOSÓ',18)}${facadeText(3,3.3,'GÉPI',14)}${facadeText(11,3.3,'KÉZI',14)}</g>
 ${poly([[0,D,H],[W/2,D,H+G],[W,D,H]],'none','stroke="#8a2c22" stroke-width="4" stroke-linejoin="round" fill="none"')}
-${facadeText(W/2,H+.5,'AUTÓMOSÓ',27)}${facadeText(3,3.45,'GÉPI',19)}${facadeText(11,3.45,'KÉZI',19)}
 ${tree(-1,D+2.5,.85)}
 <g id="out"></g>
 ${tree(W+2.1,D+3.2,1)}${tree(W+2.6,1.5,.8)}
@@ -449,16 +450,21 @@ const car = (yf, lo, hi, dirt, shine) => {
   let s='';
   const a=Math.max(yf,lo), b=Math.min(yf+4.2,hi);
   if (a<b) s += poly([[CX+.25,a+.25,0],[CX+2.45,a+.25,0],[CX+2.45,b+.3,0],[CX+.25,b+.3,0]],'rgba(20,30,40,.22)');
-  for (const [x0,y0,z0,x1,y1,z1,t,l,r] of CAR) { const A=Math.max(yf+y0,lo), B=Math.min(yf+y1,hi); if (A<B) s += box(CX+x0,A,z0,CX+x1,B,z1,t,l,r); }
-  if (dirt>0) for (const [dx,dy] of DIRT) { const y=yf+dy; if (y>lo&&y<hi){ const [X,Y]=P(CX+dx,y,1.05); s+=`<ellipse cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" rx="5" ry="3" fill="rgba(120,82,40,${(dirt*.75).toFixed(2)})"/>`; } }
-  if (shine>0) { const A=Math.max(yf+.2,lo), B=Math.min(yf+.95,hi); if (A<B) s += poly([[CX+.3,A,1.06],[CX+.7,A,1.06],[CX+.7,B,1.06],[CX+.3,B,1.06]],`rgba(255,255,255,${(shine*.7).toFixed(2)})`); }
+  // dirt and shine sit on the car's top plane; hood decals go before the cabin, trunk decals after it, so the cabin hides what is behind it
+  const decals = hood => {
+    let d='';
+    if (dirt>0) for (const [dx,dy] of DIRT) { if ((dy<1.05)!==hood) continue; const y=yf+dy; if (y>lo+.15&&y<hi-.15){ const [X,Y]=P(CX+dx,y,1.05); d+=`<ellipse rx="1" ry="1" transform="matrix(${(C*.2).toFixed(2)},${(S*.2).toFixed(2)},${(-C*.14).toFixed(2)},${(S*.14).toFixed(2)},${X.toFixed(2)},${Y.toFixed(2)})" fill="rgba(120,82,40,${(dirt*.75).toFixed(2)})"/>`; } }
+    if (hood && shine>0) { const A=Math.max(yf+.2,lo), B=Math.min(yf+.95,hi); if (A<B) d += poly([[CX+.3,A,1.06],[CX+.7,A,1.06],[CX+.7,B,1.06],[CX+.3,B,1.06]],`rgba(255,255,255,${(shine*.7).toFixed(2)})`); }
+    return d;
+  };
+  CAR.forEach(([x0,y0,z0,x1,y1,z1,t,l,r],k) => { const A=Math.max(yf+y0,lo), B=Math.min(yf+y1,hi); if (A<B) s += box(CX+x0,A,z0,CX+x1,B,z1,t,l,r); if (k===0) s += decals(true); if (k===3) s += decals(false); });
   return s;
 };
 const brush = (x,phase) => { const [X,Y]=P(x,D-1.6,0); return `<rect x="${(X-6).toFixed(1)}" y="${(Y-62).toFixed(1)}" width="12" height="62" rx="5" fill="url(#br)"/><rect x="${(X-7).toFixed(1)}" y="${(Y-66).toFixed(1)}" width="14" height="6" rx="2" fill="#9aa3ad"/>`; };
 const star = (x,y,r,o) => `<path d="M${x} ${y-r}L${x+r*.28} ${y-r*.28}L${x+r} ${y}L${x+r*.28} ${y+r*.28}L${x} ${y+r}L${x-r*.28} ${y+r*.28}L${x-r} ${y}L${x-r*.28} ${y-r*.28}Z" fill="#fff" opacity="${o.toFixed(2)}"/>`;
 const ease = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
 const seg = (u,a,b) => Math.min(Math.max((u-a)/(b-a),0),1);
-const Y0 = D+5.6, YIN = D-4.4, YOUT = D+3.2;
+const Y0 = D+4.6, YIN = D-4.4, YOUT = D+3.2;
 let brushOff = 0;
 const frame = u => {
   let yf, op=1;
@@ -478,7 +484,7 @@ const frame = u => {
   }
   gin.innerHTML = i;
   let o = `<g opacity="${op.toFixed(2)}">${car(yf,D,99,dirt,shine)}</g>`;
-  if (wash>0.02) { const [SX,SY]=P(3,D,2.4); for (let k=0;k<14;k++){ const p=(u*2.4+k/14)%1; const x=SX+(rnd(k)-.65)*110*p, y=SY-6-70*p*(.5+rnd(k+3)), r=4+9*rnd(k+7)*(.4+p); o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="rgba(255,255,255,.88)" stroke="#9fd8ff" stroke-width="1.5" opacity="${(wash*(1-p)).toFixed(2)}"/>`; } }
+  if (wash>0.02) { const [SX,SY]=P(3,D,2.4); for (let k=0;k<14;k++){ const p=(u*2.4+k/14)%1; const x=SX+(rnd(k)-.65)*110*p, y=SY-6-70*p*(.5+rnd(k+3)), r=4+9*rnd(k+7)*(.4+p); o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="rgba(255,255,255,.88)" stroke="#9fd8ff" stroke-width="1.5" opacity="${(wash*(1-p)*Math.min(1,p*6)).toFixed(2)}"/>`; } }
   if (shine>0 && yf>D) { const tw=(u*12)%1; [[.4,.6,1.9],[1.7,2.2,2.2],[1.1,3.8,1.4]].forEach(([dx,dy,z],k)=>{ const [X,Y]=P(CX+dx,yf+dy,z); const s=Math.sin(Math.PI*((tw+k/3)%1)); o+=star(+X.toFixed(1),+Y.toFixed(1),4+8*s,shine*op*s); }); }
   gout.innerHTML = o;
 };
@@ -493,7 +499,7 @@ else {
   kick();
 }
 // tighter crop on narrow screens so the building stays readable
-const fit = () => svg.setAttribute('viewBox', svg.clientWidth < 600 ? '130 200 560 500' : '0 190 790 530');
+const fit = () => svg.setAttribute('viewBox', svg.clientWidth < 600 ? '80 205 620 500' : '0 190 790 530');
 new ResizeObserver(fit).observe(svg); fit();
 }
 </script>
