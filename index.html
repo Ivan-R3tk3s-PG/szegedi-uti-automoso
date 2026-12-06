@@ -30,7 +30,7 @@
 "hasMap":"https://maps.app.goo.gl/SQ1oz71TFMtgiv7a9",
 "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:00","closes":"13:00"}],
 "priceRange":"3600–5300 Ft","currenciesAccepted":"HUF","paymentAccepted":"Cash, Credit Card"},
-{"@type":"AutoWash","name":"Körzeti Autó- és Kisbuszmosó","alternateName":"Autómosó","image":"https://ivan-r3tk3s-pg.github.io/szegedi-uti-automoso/automoso.jpg","url":"https://ivan-r3tk3s-pg.github.io/szegedi-uti-automoso/#telephelyek",
+{"@type":"AutoWash","name":"Körzeti Autó- és Kisbuszmosó","alternateName":"Autómosó","image":"https://ivan-r3tk3s-pg.github.io/szegedi-uti-automoso/automoso.jpg","url":"https://ivan-r3tk3s-pg.github.io/szegedi-uti-automoso/#telephelyek","telephone":"+36302066252",
 "address":{"@type":"PostalAddress","streetAddress":"III. körzet tanya 187.","addressLocality":"Kiskunfélegyháza","postalCode":"6100","addressCountry":"HU"},
 "geo":{"@type":"GeoCoordinates","latitude":46.7308922,"longitude":19.8455361},
 "hasMap":"https://maps.app.goo.gl/KKcGsPqbxded4QzY8","currenciesAccepted":"HUF","paymentAccepted":"Cash, Credit Card",
@@ -192,6 +192,8 @@ p{margin:0}
 footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));font-size:15px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between}
 footer strong{color:var(--ink)}
+footer .legal{margin-top:28px;padding-top:24px;border-top:1px solid var(--line);font-size:13px}
+footer .legal p{max-width:46ch}
 
 .bar{display:none}
 @media (max-width:700px){
@@ -314,7 +316,7 @@ footer strong{color:var(--ink)}
       <p class="eyebrow rv">III. körzet · Körzeti Autó- és Kisbuszmosó</p>
       <h2 id="h-kisbusz" class="rv">Kisbusz vagy teherautó? Azt is lemossuk.</h2>
       <p class="rv" style="--i:1">A III. körzeti telephelyünkön az autók mellett kisbuszok és teherautók mosására is felkészültünk.</p>
-      <div class="ctas rv" style="--i:2"><a class="btn y" href="https://www.google.com/maps/dir/?api=1&amp;destination=46.7308922%2C19.8455361" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-go"/></svg>Útvonal a III. körzetbe</a><a class="btn w" href="#telephelyek">Cím és nyitvatartás</a></div>
+      <div class="ctas rv" style="--i:2"><a class="btn y" href="https://www.google.com/maps/dir/?api=1&amp;destination=46.7308922%2C19.8455361" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-go"/></svg>Útvonal a III. körzetbe</a><a class="btn w" href="tel:+36302066252" aria-label="Hívás, Körzeti Autó- és Kisbuszmosó: 06 30 206 6252"><svg aria-hidden="true"><use href="#i-phone"/></svg>06 30 206 6252</a><a class="btn w" href="#telephelyek">Cím és nyitvatartás</a></div>
       <p class="note rv" style="--i:3"><b>4,8 ★</b> a Google Térképen (13 értékelés)</p>
     </div>
   </div>
@@ -352,7 +354,7 @@ footer strong{color:var(--ink)}
           <p class="loc-tag">Autók, kisbuszok, teherautók</p>
           <h3 id="h-loc2">Körzeti Autó- és Kisbuszmosó</h3>
           <p class="where">6100 Kiskunfélegyháza, III. körzet tanya 187.</p>
-          <p class="meta">H–P&nbsp;7:00–17:00 · Szo&nbsp;7:00–13:00 · V&nbsp;zárva<br>Bankkártyával is fizethet</p>
+          <p class="meta">H–P&nbsp;7:00–17:00 · Szo&nbsp;7:00–13:00 · V&nbsp;zárva<br>Bankkártyával is fizethet<br>Telefon: <a href="tel:+36302066252">06 30 206 6252</a></p>
           <div class="ctas">
             <a class="btn y" href="https://www.google.com/maps/dir/?api=1&amp;destination=46.7308922%2C19.8455361" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-go"/></svg>Útvonaltervezés</a>
             <a class="btn w" href="https://maps.app.goo.gl/KKcGsPqbxded4QzY8" target="_blank" rel="noopener">Google Térkép</a>
@@ -368,8 +370,13 @@ footer strong{color:var(--ink)}
 <footer>
   <div class="wrap">
     <p><strong>Szegedi úti Autómosó</strong><br>6100 Kiskunfélegyháza, Szegedi út 85.<br>H–P 8:00–17:00 · Szo 8:00–13:00<br><a href="tel:+36309381127">06 30 938 1127</a></p>
-    <p><strong>Körzeti Autó- és Kisbuszmosó</strong><br>6100 Kiskunfélegyháza, III. körzet tanya 187.<br>H–P 7:00–17:00 · Szo 7:00–13:00</p>
+    <p><strong>Körzeti Autó- és Kisbuszmosó</strong><br>6100 Kiskunfélegyháza, III. körzet tanya 187.<br>H–P 7:00–17:00 · Szo 7:00–13:00<br><a href="tel:+36302066252">06 30 206 6252</a></p>
     <p>© <span id="yr">2026</span> Szabó Autómosók</p>
+  </div>
+  <div class="wrap legal" id="impresszum">
+    <p><strong>Impresszum</strong><br>Üzemeltető: Kappa Wash Kereskedelmi és Szolgáltató Bt.<br>Székhely: 6100 Kiskunfélegyháza, Dankó Pista u. 8/A<br>Cégjegyzékszám: 03-06-110173 (Kecskeméti Törvényszék Cégbírósága)<br>Adószám: 20779292-2-03<br>E-mail: <a href="mailto:szabo.imi2007@gmail.com">szabo.imi2007@gmail.com</a></p>
+    <p><strong>Tárhely</strong><br>GitHub, Inc. (GitHub Pages)<br>88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA<br><a href="https://support.github.com" rel="noopener">support.github.com</a></p>
+    <p><strong>Adatvédelem</strong><br>Az oldal nem használ sütiket, és nem kér személyes adatot. A látogatottságot az Umami sütimentes, név nélküli statisztikájával mérjük. Kérdés esetén írjon a fenti e-mail-címre.</p>
   </div>
 </footer>
 
